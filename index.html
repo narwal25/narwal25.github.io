@@ -2,1173 +2,1139 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Pardeep Narwal - Cloud Engineer and Site Reliability Engineer specializing in Kubernetes, OpenShift, OpenStack, Linux, DevOps and Observability.">
-    <meta name="author" content="Pardeep Narwal">
-    <meta name="theme-color" content="#0b1120">
-
-    <title>Pardeep Narwal | Cloud & Site Reliability Engineer</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --bg: #0b1120;
-            --surface: #111a2d;
-            --surface-light: #17233a;
-            --border: #263650;
-            --text: #e5edf8;
-            --muted: #9aabc3;
-            --accent: #55b8ff;
-            --accent2: #7c83ff;
-            --green: #57d6a0;
-            --max-width: 1120px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 85px;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .container {
-            width: min(92%, var(--max-width));
-            margin: auto;
-        }
-
-        /* Navigation */
-
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(11, 17, 32, 0.88);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-inner {
-            min-height: 72px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .logo {
-            font-weight: 800;
-            font-size: 21px;
-            letter-spacing: -1px;
-        }
-
-        .logo span {
-            color: var(--accent);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 27px;
-            align-items: center;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--muted);
-            font-size: 13px;
-            transition: color .2s;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        .nav-contact {
-            border: 1px solid var(--accent);
-            color: var(--accent) !important;
-            padding: 8px 15px;
-            border-radius: 7px;
-        }
-
-        /* Hero */
-
-        .hero {
-            padding: 115px 0 95px;
-            background:
-                radial-gradient(ellipse at 80% 20%, rgba(52, 116, 220, .17), transparent 45%),
-                radial-gradient(ellipse at 10% 70%, rgba(124, 131, 255, .10), transparent 40%);
-        }
-
-        .availability {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            border: 1px solid var(--border);
-            padding: 7px 13px;
-            border-radius: 30px;
-            font-family: 'DM Mono', monospace;
-            font-size: 11px;
-            color: var(--muted);
-            margin-bottom: 28px;
-        }
-
-        .availability::before {
-            content: "";
-            width: 8px;
-            height: 8px;
-            background: var(--green);
-            border-radius: 50%;
-        }
-
-        .hero h1 {
-            font-size: clamp(42px, 7vw, 76px);
-            line-height: 1.12;
-            letter-spacing: -3.5px;
-            max-width: 850px;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(100deg, var(--accent), var(--accent2));
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-        }
-
-        .hero-role {
-            margin-top: 23px;
-            font-size: clamp(16px, 2vw, 21px);
-            color: var(--muted);
-            font-weight: 500;
-        }
-
-        .hero-description {
-            max-width: 720px;
-            margin-top: 22px;
-            color: var(--muted);
-            font-size: 15px;
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 13px;
-            margin-top: 33px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 12px 20px;
-            border-radius: 7px;
-            font-size: 13px;
-            font-weight: 600;
-            transition: .2s;
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: #071322;
-        }
-
-        .btn-primary:hover {
-            background: #82ceff;
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .social-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 22px;
-            margin-top: 34px;
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .social-links a:hover {
-            color: var(--accent);
-        }
-
-        /* Highlights */
-
-        .highlights {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            padding-bottom: 35px;
-        }
-
-        .highlight {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 11px;
-            padding: 23px;
-        }
-
-        .highlight strong {
-            display: block;
-            font-size: 30px;
-            color: var(--accent);
-            letter-spacing: -1px;
-        }
-
-        .highlight p {
-            color: var(--muted);
-            font-size: 12px;
-            margin-top: 4px;
-        }
-
-        /* General sections */
-
-        section {
-            padding: 75px 0;
-            border-top: 1px solid rgba(38, 54, 80, .65);
-        }
-
-        .section-label {
-            font-family: 'DM Mono', monospace;
-            color: var(--accent);
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-        }
-
-        .section-title {
-            font-size: clamp(28px, 4vw, 39px);
-            letter-spacing: -1.4px;
-        }
-
-        .section-description {
-            color: var(--muted);
-            max-width: 650px;
-            margin-top: 12px;
-            font-size: 14px;
-        }
-
-        /* About */
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            gap: 35px;
-            margin-top: 30px;
-        }
-
-        .about-text p {
-            color: var(--muted);
-            margin-bottom: 15px;
-            font-size: 14px;
-        }
-
-        .about-details {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 23px;
-        }
-
-        .detail {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border);
-            font-size: 12px;
-        }
-
-        .detail:last-child {
-            border: 0;
-        }
-
-        .detail span:first-child {
-            color: var(--muted);
-        }
-
-        .detail span:last-child {
-            text-align: right;
-            font-weight: 600;
-        }
-
-        /* Skills */
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 17px;
-            margin-top: 32px;
-        }
-
-        .skill-card {
-            padding: 23px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 11px;
-            transition: border-color .2s, transform .2s;
-        }
-
-        .skill-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-3px);
-        }
-
-        .skill-card h3 {
-            font-size: 15px;
-            margin-bottom: 14px;
-        }
-
-        .skill-card p {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 2;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 13px;
-        }
-
-        .tag {
-            background: var(--surface-light);
-            border: 1px solid var(--border);
-            border-radius: 5px;
-            padding: 5px 9px;
-            font-size: 11px;
-            color: #c6d8ee;
-        }
-
-        /* Experience */
-
-        .timeline {
-            margin-top: 35px;
-            border-left: 2px solid var(--border);
-            margin-left: 9px;
-        }
-
-        .timeline-item {
-            position: relative;
-            padding: 0 0 35px 28px;
-        }
-
-        .timeline-item::before {
-            content: "";
-            position: absolute;
-            left: -7px;
-            top: 7px;
-            width: 12px;
-            height: 12px;
-            background: var(--accent);
-            border: 3px solid var(--bg);
-            border-radius: 50%;
-        }
-
-        .experience-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 11px;
-            padding: 23px;
-        }
-
-        .experience-header {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
-        }
-
-        .experience-header h3 {
-            font-size: 17px;
-        }
-
-        .company {
-            color: var(--accent);
-            font-size: 13px;
-            margin-top: 3px;
-        }
-
-        .date {
-            font-family: 'DM Mono', monospace;
-            color: var(--muted);
-            font-size: 11px;
-        }
-
-        .experience-card ul {
-            padding-left: 18px;
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .experience-card li {
-            padding: 4px 0;
-        }
-
-        .project-environments {
-            margin-top: 15px;
-            padding-top: 13px;
-            border-top: 1px solid var(--border);
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        .project-environments strong {
-            color: var(--text);
-        }
-
-        /* Projects */
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-            margin-top: 32px;
-        }
-
-        .project-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 11px;
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
-            transition: transform .2s, border-color .2s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent);
-        }
-
-        .project-number {
-            color: var(--accent);
-            font-family: 'DM Mono', monospace;
-            font-size: 11px;
-        }
-
-        .project-card h3 {
-            font-size: 18px;
-            margin: 12px 0 8px;
-        }
-
-        .project-card p {
-            font-size: 13px;
-            color: var(--muted);
-            margin-bottom: 17px;
-        }
-
-        .project-card .skill-tags {
-            margin-top: auto;
-            margin-bottom: 18px;
-        }
-
-        .project-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            padding-top: 13px;
-            border-top: 1px solid var(--border);
-        }
-
-        .project-links a {
-            font-size: 12px;
-            color: var(--accent);
-            font-weight: 600;
-        }
-
-        /* Education and certifications */
-
-        .credentials-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-            margin-top: 30px;
-        }
-
-        .credential-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 11px;
-            padding: 23px;
-        }
-
-        .credential-card h3 {
-            font-size: 15px;
-            margin-bottom: 15px;
-        }
-
-        .credential-card ul {
-            list-style: none;
-        }
-
-        .credential-card li {
-            padding: 9px 0;
-            border-bottom: 1px solid var(--border);
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .credential-card li:last-child {
-            border: 0;
-        }
-
-        /* Contact */
-
-        .contact-box {
-            background:
-                radial-gradient(ellipse at top right, rgba(85, 184, 255, .15), transparent 55%),
-                var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 15px;
-            text-align: center;
-            padding: 55px 25px;
-            margin-top: 28px;
-        }
-
-        .contact-box h3 {
-            font-size: 27px;
-        }
-
-        .contact-box p {
-            color: var(--muted);
-            margin: 12px auto 22px;
-            font-size: 14px;
-            max-width: 520px;
-        }
-
-        .contact-box a:not(.btn) {
-            color: var(--accent);
-        }
-
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 27px 0;
-            text-align: center;
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        /* Responsive */
-
-        @media (max-width: 760px) {
-            .nav-inner {
-                flex-direction: column;
-                padding: 14px 0;
-                gap: 12px;
-            }
-
-            .nav-links {
-                gap: 15px;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            .nav-links a {
-                font-size: 11px;
-            }
-
-            .nav-contact {
-                display: none;
-            }
-
-            .hero {
-                padding: 75px 0 60px;
-            }
-
-            .hero h1 {
-                letter-spacing: -2px;
-            }
-
-            .highlights {
-                grid-template-columns: 1fr;
-            }
-
-            .about-grid,
-            .skills-grid,
-            .projects-grid,
-            .credentials-grid {
-                grid-template-columns: 1fr;
-            }
-
-            section {
-                padding: 55px 0;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            *, *::before, *::after {
-                transition-duration: 0.01ms !important;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Pardeep Narwal — Cloud Infrastructure & SRE</title>
+  <meta name="description" content="Pardeep Narwal's engineering portfolio. Cloud infrastructure, Kubernetes, OpenStack, Linux, Site Reliability Engineering, automation and observability.">
+  <meta name="author" content="Pardeep Narwal">
+  <meta name="theme-color" content="#0b1020">
+
+  <link rel="canonical" href="https://narwal25.github.io/">
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #10182b;
+      --panel: #131d33;
+      --panel-hover: #192640;
+      --text: #edf2ff;
+      --muted: #a3afc5;
+      --subtle: #71809c;
+      --border: rgba(160, 180, 220, .15);
+      --accent: #7c9cff;
+      --accent-2: #5eead4;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 75% 0%, rgba(65, 91, 170, .16), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
+
+    .container {
+      width: min(var(--max), calc(100% - 44px));
+      margin-inline: auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 16, 32, .88);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      font-size: 16px;
+      font-weight: 750;
+      letter-spacing: -.04em;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 550;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 112px 0 94px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      right: -100px;
+      top: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(83, 119, 220, .18), transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(270px, .8fr);
+      gap: 60px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 25px;
+      height: 1px;
+      background: var(--accent-2);
+    }
+
+    h1 {
+      max-width: 700px;
+      margin: 0;
+      font-size: clamp(42px, 6vw, 70px);
+      line-height: 1.08;
+      letter-spacing: -.065em;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .hero-role {
+      margin: 20px 0 0;
+      color: #c4cee0;
+      font-size: clamp(17px, 2.2vw, 21px);
+      font-weight: 550;
+    }
+
+    .hero-description {
+      max-width: 670px;
+      margin: 23px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 45px;
+      padding: 10px 17px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #091127;
+      font-size: 13px;
+      font-weight: 750;
+      transition: .2s ease;
+    }
+
+    .button:hover {
+      background: #a4b8ff;
+      color: #091127;
+      transform: translateY(-2px);
+    }
+
+    .button.secondary {
+      background: rgba(255,255,255,.035);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .button.secondary:hover {
+      background: var(--panel-hover);
+      border-color: rgba(124,156,255,.5);
+    }
+
+    .hero-card {
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(27, 42, 70, .9), rgba(16, 24, 43, .9));
+      box-shadow: 0 24px 70px rgba(0,0,0,.2);
+    }
+
+    .hero-card-label {
+      margin: 0 0 19px;
+      color: var(--subtle);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .terminal-line {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+
+    .terminal-line:last-child { border-bottom: 0; }
+    .terminal-line .prompt { color: var(--accent-2); }
+    .terminal-line strong { color: var(--text); font-weight: 550; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 27px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat {
+      padding: 8px 18px;
+      border-left: 1px solid var(--border);
+    }
+
+    .stat:first-child { border-left: 0; padding-left: 0; }
+
+    .stat strong {
+      display: block;
+      color: var(--text);
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -.05em;
+    }
+
+    .stat span {
+      color: var(--subtle);
+      font-size: 12px;
+    }
+
+    .section {
+      padding: 82px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      color: var(--accent-2);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(27px, 3.5vw, 37px);
+      line-height: 1.2;
+      letter-spacing: -.05em;
+    }
+
+    .section-description {
+      max-width: 590px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .about-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .about-copy + .about-copy { margin-top: 17px; }
+
+    .principles {
+      display: grid;
+      gap: 12px;
+    }
+
+    .principle {
+      padding: 15px 17px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .principle strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 14px;
+    }
+
+    .principle span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .expertise-card {
+      min-height: 185px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: linear-gradient(145deg, rgba(20,31,54,.95), rgba(16,24,43,.75));
+      transition: .2s ease;
+    }
+
+    .expertise-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(124,156,255,.42);
+      background: var(--panel-hover);
+    }
+
+    .expertise-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 35px;
+      height: 35px;
+      margin-bottom: 15px;
+      border: 1px solid rgba(124,156,255,.25);
+      border-radius: 8px;
+      background: rgba(124,156,255,.09);
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .expertise-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .expertise-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--panel);
+      transition: .2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(124,156,255,.45);
+      background: var(--panel-hover);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 17px;
+    }
+
+    .project-type {
+      color: var(--accent-2);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .project-context {
+      color: var(--subtle);
+      font-size: 11px;
+    }
+
+    .project-card h3 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: -.025em;
+    }
+
+    .project-card p {
+      margin: 11px 0 17px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .contribution {
+      margin-top: auto;
+      padding-top: 13px;
+      border-top: 1px solid var(--border);
+      color: #c4cee0;
+      font-size: 12px;
+    }
+
+    .contribution strong { color: var(--text); }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: #b5c2da;
+      font-size: 10px;
+    }
+
+    .experience-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .experience {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      gap: 35px;
+      padding: 27px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .experience-meta strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .experience-meta span {
+      display: block;
+      color: var(--subtle);
+      font-size: 12px;
+    }
+
+    .experience-content h3 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .experience-content p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .credential {
+      padding: 17px 19px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .credential strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .credential span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .education {
+      margin-top: 35px;
+      padding-top: 27px;
+      border-top: 1px solid var(--border);
+    }
+
+    .education h3 {
+      margin: 0 0 16px;
+      font-size: 16px;
+    }
+
+    .education-item { margin-top: 12px; }
+
+    .education-item strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .education-item span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .contact-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 35px;
+      padding: 35px;
+      border: 1px solid rgba(124,156,255,.25);
+      border-radius: 13px;
+      background:
+        radial-gradient(ellipse at 90% 10%, rgba(91,119,205,.17), transparent 55%),
+        var(--panel);
+    }
+
+    .contact-panel h2 { font-size: 30px; }
+
+    .contact-panel p {
+      max-width: 570px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 19px;
+    }
+
+    .contact-links a {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    footer {
+      padding: 25px 0;
+      color: var(--subtle);
+      font-size: 11px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 850px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 35px; }
+      .hero-card { max-width: 520px; }
+      .expertise-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 25px; }
+    }
+
+    @media (max-width: 620px) {
+      .container { width: min(100% - 32px, var(--max)); }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding: 13px 0;
+        gap: 8px;
+      }
+
+      .nav-links {
+        width: 100%;
+        gap: 16px;
+        overflow-x: auto;
+        padding-bottom: 3px;
+      }
+
+      .nav-links a { white-space: nowrap; font-size: 12px; }
+
+      .hero { padding: 75px 0 60px; }
+      .section { padding: 60px 0; }
+
+      .stats { gap: 8px; }
+      .stat { padding: 6px 10px; }
+      .stat strong { font-size: 23px; }
+      .stat span { font-size: 10px; }
+
+      .expertise-grid,
+      .project-grid,
+      .credentials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .experience {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      .contact-panel {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 25px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#home">PN<span>.</span></a>
 
-<!-- Navigation -->
-<nav>
-    <div class="container nav-inner">
-        <a href="#home" class="logo">PN<span>.</span></a>
-
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#credentials">Education</a></li>
-            <li><a href="#contact" class="nav-contact">Contact</a></li>
-        </ul>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#work">Selected Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
-</nav>
+  </header>
 
-<!-- Hero -->
-<header class="hero" id="home">
-    <div class="container">
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div>
+          <p class="eyebrow">Cloud Infrastructure · Reliability Engineering</p>
 
-        <div class="availability">CLOUD INFRASTRUCTURE · SITE RELIABILITY</div>
+          <h1>Building and operating <span>reliable cloud platforms.</span></h1>
 
-        <h1>
-            Hi, I'm Pardeep<br>
-            <span>Narwal.</span>
-        </h1>
+          <p class="hero-role">
+            Pardeep Narwal · Cloud Engineer & Site Reliability Engineer
+          </p>
 
-        <p class="hero-role">
-            Cloud Engineer &nbsp;|&nbsp; Site Reliability Engineer
-        </p>
+          <p class="hero-description">
+            I work across cloud infrastructure, Kubernetes platforms and
+            Linux systems, focusing on production reliability, automation
+            and observability. My experience spans cloud-native environments,
+            OpenStack-based infrastructure and distributed services.
+          </p>
 
-        <p class="hero-description">
-            I build, operate, and troubleshoot production cloud platforms.
-            My work spans Kubernetes, OpenShift, OpenStack/RHOSO,
-            Linux infrastructure, automation, and observability.
-            Focused on reliable platforms, automation, and solving
-            challenging infrastructure problems.
-        </p>
-
-        <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">Explore My Work →</a>
-            <a href="mailto:ritiknarwal588@gmail.com" class="btn btn-outline">Get In Touch</a>
+          <div class="actions">
+            <a class="button" href="./resume.pdf" target="_blank" rel="noopener">
+              ↓ &nbsp; Download Resume
+            </a>
+            <a class="button secondary"
+               href="https://github.com/narwal25"
+               target="_blank" rel="noopener">
+              GitHub ↗
+            </a>
+            <a class="button secondary"
+               href="https://www.linkedin.com/in/narwal25/"
+               target="_blank" rel="noopener">
+              LinkedIn ↗
+            </a>
+          </div>
         </div>
 
-        <div class="social-links">
-            <a href="https://github.com/narwal25" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href="https://linkedin.com/in/narwal25" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a href="https://www.hackerrank.com/profile/narwal25" target="_blank" rel="noopener noreferrer">HackerRank ↗</a>
-        </div>
+        <aside class="hero-card" aria-label="Technical focus">
+          <p class="hero-card-label">Areas of engineering</p>
 
-    </div>
-</header>
+          <div class="terminal-line">
+            <span class="prompt">01</span>
+            <strong>Kubernetes & Cloud Platforms</strong>
+          </div>
+          <div class="terminal-line">
+            <span class="prompt">02</span>
+            <strong>OpenStack & Infrastructure</strong>
+          </div>
+          <div class="terminal-line">
+            <span class="prompt">03</span>
+            <strong>Site Reliability Engineering</strong>
+          </div>
+          <div class="terminal-line">
+            <span class="prompt">04</span>
+            <strong>Observability & Automation</strong>
+          </div>
+          <div class="terminal-line">
+            <span class="prompt">05</span>
+            <strong>Linux & Distributed Systems</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
 
-<!-- Highlights -->
-<div class="container highlights">
-
-    <div class="highlight">
-        <strong>3+</strong>
-        <p>Years of IT & Cloud Experience</p>
-    </div>
-
-    <div class="highlight">
-        <strong>20+</strong>
-        <p>Production Kubernetes Clusters Supported</p>
-    </div>
-
-    <div class="highlight">
-        <strong>4 hrs → 40 min</strong>
-        <p>Odoo Setup Automation Improvement</p>
-    </div>
-
-</div>
-
-<!-- About -->
-<section id="about">
     <div class="container">
+      <section class="stats" aria-label="Professional overview">
+        <div class="stat">
+          <strong>3+</strong>
+          <span>Years in IT and cloud engineering</span>
+        </div>
+        <div class="stat">
+          <strong>20+</strong>
+          <span>Production Kubernetes clusters supported</span>
+        </div>
+        <div class="stat">
+          <strong>5</strong>
+          <span>Core engineering focus areas</span>
+        </div>
+      </section>
+    </div>
 
-        <p class="section-label">01 / Introduction</p>
-        <h2 class="section-title">About Me</h2>
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Introduction</p>
+            <h2>About me</h2>
+            <p class="section-description">
+              Working at the intersection of infrastructure,
+              platform engineering and reliability.
+            </p>
+          </div>
+        </div>
 
         <div class="about-grid">
+          <div>
+            <p class="about-copy">
+              I am a Cloud Engineer and Site Reliability Engineer with
+              experience supporting production cloud platforms and
+              Kubernetes-based services. My work involves platform
+              operations, infrastructure lifecycle management,
+              troubleshooting and automation.
+            </p>
 
-            <div class="about-text">
-                <p>
-                    I'm a Cloud and Site Reliability Engineer with 3+ years
-                    of experience supporting production cloud platforms,
-                    Kubernetes-based services, infrastructure automation,
-                    and observability.
-                </p>
+            <p class="about-copy">
+              I have worked with Kubernetes, OpenShift and OpenStack-based
+              environments, alongside Linux systems, networking,
+              observability stacks and database services. I enjoy
+              understanding how infrastructure components work together
+              and improving the reliability of the platforms that depend
+              on them.
+            </p>
+          </div>
 
-                <p>
-                    My experience includes Kubernetes and OpenShift
-                    environments, OpenStack-based infrastructure including
-                    RHOSO, Linux administration, networking, bare-metal
-                    infrastructure, and virtualized environments.
-                </p>
-
-                <p>
-                    I work on production operations, platform upgrades,
-                    incident investigation, monitoring, infrastructure
-                    automation, and highly available database systems.
-                    I enjoy understanding complex infrastructure problems
-                    and improving platform reliability.
-                </p>
+          <div class="principles">
+            <div class="principle">
+              <strong>Reliability first</strong>
+              <span>Production health, recovery and operational stability.</span>
             </div>
-
-            <div class="about-details">
-                <div class="detail">
-                    <span>Name</span>
-                    <span>Pardeep Narwal</span>
-                </div>
-
-                <div class="detail">
-                    <span>Role</span>
-                    <span>Cloud / SRE Engineer</span>
-                </div>
-
-                <div class="detail">
-                    <span>Location</span>
-                    <span>Sonipat, Haryana, India</span>
-                </div>
-
-                <div class="detail">
-                    <span>Current Organization</span>
-                    <span>Coredge.io</span>
-                </div>
-
-                <div class="detail">
-                    <span>Education</span>
-                    <span>MCA – Cloud Computing & DevOps</span>
-                </div>
-
-                <div class="detail">
-                    <span>Email</span>
-                    <span>ritiknarwal588@gmail.com</span>
-                </div>
+            <div class="principle">
+              <strong>Automation minded</strong>
+              <span>Reducing repetitive work through scripts and infrastructure automation.</span>
             </div>
-
+            <div class="principle">
+              <strong>Systems thinking</strong>
+              <span>Understanding infrastructure, networking, storage and application dependencies.</span>
+            </div>
+          </div>
         </div>
-    </div>
-</section>
+      </div>
+    </section>
 
-<!-- Skills -->
-<section id="skills">
-    <div class="container">
-
-        <p class="section-label">02 / Technical Expertise</p>
-        <h2 class="section-title">Technology Stack</h2>
-        <p class="section-description">
-            Technologies and tools I use across cloud infrastructure,
-            platform engineering, automation, and production operations.
-        </p>
-
-        <div class="skills-grid">
-
-            <div class="skill-card">
-                <h3>☁️ Cloud & Infrastructure</h3>
-                <div class="skill-tags">
-                    <span class="tag">AWS</span>
-                    <span class="tag">GCP</span>
-                    <span class="tag">OpenStack</span>
-                    <span class="tag">RHOSO</span>
-                    <span class="tag">Bare Metal</span>
-                    <span class="tag">Virtual Machines</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3>☸️ Containers & Orchestration</h3>
-                <div class="skill-tags">
-                    <span class="tag">Kubernetes</span>
-                    <span class="tag">OpenShift</span>
-                    <span class="tag">Docker</span>
-                    <span class="tag">CNI</span>
-                    <span class="tag">Helm</span>
-                    <span class="tag">Provider / Tenant Clusters</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3>⚙️ Automation & DevOps</h3>
-                <div class="skill-tags">
-                    <span class="tag">Bash</span>
-                    <span class="tag">Python</span>
-                    <span class="tag">Ansible</span>
-                    <span class="tag">Terraform</span>
-                    <span class="tag">GitLab CI/CD</span>
-                    <span class="tag">Argo CD</span>
-                    <span class="tag">Jenkins</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3>📊 Monitoring & Observability</h3>
-                <div class="skill-tags">
-                    <span class="tag">Prometheus</span>
-                    <span class="tag">VictoriaMetrics</span>
-                    <span class="tag">vmalert</span>
-                    <span class="tag">vmagent</span>
-                    <span class="tag">Alertmanager</span>
-                    <span class="tag">Grafana</span>
-                    <span class="tag">Loki</span>
-                    <span class="tag">Blackbox Exporter</span>
-                    <span class="tag">CloudWatch</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3>🐧 Linux & Networking</h3>
-                <div class="skill-tags">
-                    <span class="tag">Linux</span>
-                    <span class="tag">Ubuntu</span>
-                    <span class="tag">RHEL</span>
-                    <span class="tag">TCP/IP</span>
-                    <span class="tag">DNS</span>
-                    <span class="tag">Routing</span>
-                    <span class="tag">SSH</span>
-                    <span class="tag">TLS/SSL</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3>🗄️ Databases & Storage</h3>
-                <div class="skill-tags">
-                    <span class="tag">PostgreSQL</span>
-                    <span class="tag">Patroni</span>
-                    <span class="tag">MongoDB</span>
-                    <span class="tag">MySQL</span>
-                    <span class="tag">Ceph</span>
-                    <span class="tag">Cinder</span>
-                    <span class="tag">Persistent Volumes</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3>🌐 Web & Infrastructure</h3>
-                <div class="skill-tags">
-                    <span class="tag">Nginx</span>
-                    <span class="tag">Apache</span>
-                    <span class="tag">Load Balancing</span>
-                    <span class="tag">Container Registry</span>
-                    <span class="tag">Cloudflare</span>
-                </div>
-            </div>
-
+    <section class="section" id="expertise">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Technical capabilities</p>
+            <h2>Areas of expertise</h2>
+            <p class="section-description">
+              Technologies and engineering areas I work with across
+              cloud infrastructure and production environments.
+            </p>
+          </div>
         </div>
-    </div>
-</section>
 
-<!-- Experience -->
-<section id="experience">
-    <div class="container">
+        <div class="expertise-grid">
+          <article class="expertise-card">
+            <div class="expertise-icon">K8s</div>
+            <h3>Container Platforms</h3>
+            <p>
+              Kubernetes, OpenShift, Docker, Helm, CNI,
+              cluster lifecycle operations, upgrades and workload troubleshooting.
+            </p>
+          </article>
 
-        <p class="section-label">03 / Career</p>
-        <h2 class="section-title">Professional Experience</h2>
-        <p class="section-description">
-            My experience working with cloud infrastructure,
-            production systems, and platform reliability.
-        </p>
+          <article class="expertise-card">
+            <div class="expertise-icon">☁</div>
+            <h3>Cloud Infrastructure</h3>
+            <p>
+              OpenStack, RHOSO, AWS, GCP, virtualized infrastructure,
+              bare-metal environments and cloud services.
+            </p>
+          </article>
 
-        <div class="timeline">
+          <article class="expertise-card">
+            <div class="expertise-icon">⌘</div>
+            <h3>Automation & Delivery</h3>
+            <p>
+              Bash, Python, Ansible, Terraform, GitLab CI/CD,
+              Argo CD and GitOps-based workflows.
+            </p>
+          </article>
 
-            <div class="timeline-item">
-                <div class="experience-card">
+          <article class="expertise-card">
+            <div class="expertise-icon">◉</div>
+            <h3>Observability</h3>
+            <p>
+              VictoriaMetrics, Prometheus, Grafana, Alertmanager,
+              vmalert, vmagent, Loki and Blackbox Exporter.
+            </p>
+          </article>
 
-                    <div class="experience-header">
-                        <div>
-                            <h3>Site Reliability Engineer</h3>
-                            <p class="company">Coredge.io · Noida, Uttar Pradesh</p>
-                        </div>
-                        <span class="date">DEC 2025 – PRESENT</span>
-                    </div>
+          <article class="expertise-card">
+            <div class="expertise-icon">⌁</div>
+            <h3>Linux & Networking</h3>
+            <p>
+              Linux administration, TCP/IP, DNS, routing,
+              SSH, TLS, system troubleshooting and network services.
+            </p>
+          </article>
 
-                    <ul>
-                        <li>Operate and troubleshoot 20+ production Kubernetes clusters supporting CellStack and Airtel Public Cloud.</li>
-                        <li>Deploy and manage OpenShift environments and support RHOSO/OpenStack-based infrastructure.</li>
-                        <li>Perform Kubernetes and CNI upgrades, including production upgrades for Adani Connex.</li>
-                        <li>Support UHC Kenya cloud services, provider-cluster automation, Kubernetes-as-a-Service, DBaaS and LBaaS.</li>
-                        <li>Develop observability using VictoriaMetrics, vmalert, Alertmanager, vmagent, Grafana, Loki and exporters.</li>
-                        <li>Investigate etcd quorum loss, node failures, resource exhaustion, PVC saturation and Ceph/Cinder storage latency.</li>
-                        <li>Maintain PostgreSQL/Patroni and MongoDB services, monitoring and backup operations.</li>
-                        <li>Automate Linux audit and rsyslog forwarding using Ansible.</li>
-                    </ul>
-
-                    <div class="project-environments">
-                        <strong>Project environments:</strong>
-                        UHC Kenya · Adani Connex · Airtel CellStack · Airtel Public Cloud
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="experience-card">
-
-                    <div class="experience-header">
-                        <div>
-                            <h3>IT Cloud Engineer</h3>
-                            <p class="company">Webkul · Noida, Uttar Pradesh</p>
-                        </div>
-                        <span class="date">JUL 2024 – SEP 2025</span>
-                    </div>
-
-                    <ul>
-                        <li>Managed 250+ Linux cloud machines running LAMP and LEMP stacks for production applications.</li>
-                        <li>Automated deployments and routine administration using Bash scripts and configuration-management tools.</li>
-                        <li>Customized Odoo SaaS environments and maintained GitLab CI/CD pipelines and GitLab Runners.</li>
-                    </ul>
-
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="experience-card">
-
-                    <div class="experience-header">
-                        <div>
-                            <h3>Subject Matter Expert</h3>
-                            <p class="company">Tutorpoint · Remote · Freelance / Project-Based</p>
-                        </div>
-                        <span class="date">NOV 2023 – JUN 2024</span>
-                    </div>
-
-                    <ul>
-                        <li>Delivered DevOps-focused project work involving AWS, Kubernetes, Infrastructure as Code and CI/CD.</li>
-                        <li>Designed three-tier AWS architectures and configured Kubernetes Ingress, ConfigMaps and Secrets.</li>
-                        <li>Built production-style MERN applications with REST APIs and MongoDB.</li>
-                    </ul>
-
-                </div>
-            </div>
-
+          <article class="expertise-card">
+            <div class="expertise-icon">DB</div>
+            <h3>Data & Storage Services</h3>
+            <p>
+              PostgreSQL, Patroni, MongoDB, MySQL, Ceph,
+              persistent storage, backup and recovery operations.
+            </p>
+          </article>
         </div>
-    </div>
-</section>
+      </div>
+    </section>
 
-<!-- Projects -->
-<section id="projects">
-    <div class="container">
-
-        <p class="section-label">04 / Selected Work</p>
-        <h2 class="section-title">Featured Projects</h2>
-        <p class="section-description">
-            A selection of projects demonstrating application deployment,
-            infrastructure automation, and DevOps practices.
-        </p>
-
-        <div class="projects-grid">
-
-            <div class="project-card">
-                <span class="project-number">PROJECT 01</span>
-                <h3>Odoo SaaS Setup Automation</h3>
-
-                <p>
-                    A Bash automation framework for Odoo SaaS setup,
-                    reducing deployment time from approximately four hours
-                    to under 40 minutes. Supports non-interactive execution,
-                    remote provisioning, and external database configuration.
-                </p>
-
-                <div class="skill-tags">
-                    <span class="tag">Bash</span>
-                    <span class="tag">Linux</span>
-                    <span class="tag">Odoo</span>
-                    <span class="tag">Automation</span>
-                </div>
-
-                <div class="project-links">
-                    <a href="https://github.com/narwal25/saas-kit-odoo" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <span class="project-number">PROJECT 02</span>
-                <h3>Wednesdays Wicked Adventure</h3>
-
-                <p>
-                    A three-tier MERN application with containerized
-                    application components, Kubernetes deployment,
-                    GitLab CI/CD workflows, and AWS S3/CDN hosting
-                    for frontend assets.
-                </p>
-
-                <div class="skill-tags">
-                    <span class="tag">Docker</span>
-                    <span class="tag">Kubernetes</span>
-                    <span class="tag">React</span>
-                    <span class="tag">Node.js</span>
-                    <span class="tag">MongoDB</span>
-                    <span class="tag">GitLab CI/CD</span>
-                </div>
-
-                <div class="project-links">
-                    <a href="https://github.com/narwal25/WWA-backend" target="_blank" rel="noopener noreferrer">Backend ↗</a>
-                    <a href="https://github.com/narwal25/WWA-frontend" target="_blank" rel="noopener noreferrer">Frontend ↗</a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <span class="project-number">PROJECT 03</span>
-                <h3>UHC Kenya Cloud Platform</h3>
-
-                <p>
-                    Production platform operations across DC1 and DC2,
-                    including provider-cluster automation, Kubernetes
-                    services, DBaaS, LBaaS, monitoring, incident
-                    troubleshooting, and infrastructure reliability.
-                </p>
-
-                <div class="skill-tags">
-                    <span class="tag">Kubernetes</span>
-                    <span class="tag">OpenStack</span>
-                    <span class="tag">VictoriaMetrics</span>
-                    <span class="tag">Grafana</span>
-                    <span class="tag">Ceph</span>
-                </div>
-
-                <div class="project-links">
-                    <span class="date">Professional production experience</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <span class="project-number">PROJECT 04</span>
-                <h3>Adani Connex – Kubernetes Upgrade</h3>
-
-                <p>
-                    Production Kubernetes upgrade to version 1.34
-                    and CNI upgrade to version 3.30.5, including
-                    cluster stability and post-upgrade validation.
-                </p>
-
-                <div class="skill-tags">
-                    <span class="tag">Kubernetes 1.34</span>
-                    <span class="tag">CNI 3.30.5</span>
-                    <span class="tag">Production Operations</span>
-                </div>
-
-                <div class="project-links">
-                    <span class="date">Professional production experience</span>
-                </div>
-            </div>
-
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Selected experience</p>
+            <h2>Platforms & engineering work</h2>
+            <p class="section-description">
+              A selection of platforms and engineering initiatives
+              I have contributed to as part of professional teams,
+              alongside individual automation work.
+            </p>
+          </div>
         </div>
-    </div>
-</section>
 
-<!-- Credentials -->
-<section id="credentials">
-    <div class="container">
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-type">Cloud Platform Operations</span>
+              <span class="project-context">Coredge.io</span>
+            </div>
+            <h3>CellStack & Airtel Public Cloud</h3>
+            <p>
+              Production cloud platform operations across Kubernetes
+              environments, supporting cluster health, service reliability,
+              upgrades, workload operations and infrastructure troubleshooting.
+            </p>
+            <div class="tags">
+              <span class="tag">Kubernetes</span>
+              <span class="tag">OpenStack</span>
+              <span class="tag">Linux</span>
+              <span class="tag">Observability</span>
+            </div>
+            <div class="contribution">
+              <strong>My contribution:</strong> SRE team member supporting
+              production clusters, platform operations and reliability.
+            </div>
+          </article>
 
-        <p class="section-label">05 / Education & Credentials</p>
-        <h2 class="section-title">Education & Certifications</h2>
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-type">Cloud Platform</span>
+              <span class="project-context">Coredge.io</span>
+            </div>
+            <h3>UHC Kenya Cloud Platform</h3>
+            <p>
+              Contributed to platform operations and cloud service delivery
+              across Kubernetes environments, including provider-cluster
+              operations, database services and observability.
+            </p>
+            <div class="tags">
+              <span class="tag">Kubernetes</span>
+              <span class="tag">DBaaS</span>
+              <span class="tag">VictoriaMetrics</span>
+              <span class="tag">GitOps</span>
+            </div>
+            <div class="contribution">
+              <strong>My contribution:</strong> Production operations,
+              troubleshooting, monitoring and platform support as part
+              of the engineering team.
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-type">Infrastructure Upgrade</span>
+              <span class="project-context">Coredge.io</span>
+            </div>
+            <h3>Adani Connex Kubernetes Upgrade</h3>
+            <p>
+              Participated in a production Kubernetes and CNI upgrade
+              initiative, supporting platform compatibility, cluster
+              operations and post-upgrade validation.
+            </p>
+            <div class="tags">
+              <span class="tag">Kubernetes 1.34</span>
+              <span class="tag">CNI 3.30.5</span>
+              <span class="tag">Cluster Operations</span>
+            </div>
+            <div class="contribution">
+              <strong>My contribution:</strong> Engineering team member
+              involved in the production upgrade and validation process.
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-type">Automation Project</span>
+              <span class="project-context">Webkul</span>
+            </div>
+            <h3>Odoo SaaS Deployment Automation</h3>
+            <p>
+              Developed a Bash-based automation framework to simplify
+              Odoo SaaS environment provisioning, configuration and
+              deployment workflows.
+            </p>
+            <div class="tags">
+              <span class="tag">Bash</span>
+              <span class="tag">Linux</span>
+              <span class="tag">GitLab CI/CD</span>
+              <span class="tag">Automation</span>
+            </div>
+            <div class="contribution">
+              <strong>My contribution:</strong> Individual automation work
+              that reduced a deployment process from around four hours
+              to under forty minutes.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Career</p>
+            <h2>Professional experience</h2>
+            <p class="section-description">
+              My journey across cloud infrastructure, automation
+              and production platform engineering.
+            </p>
+          </div>
+        </div>
+
+        <div class="experience-list">
+          <article class="experience">
+            <div class="experience-meta">
+              <strong>Coredge.io</strong>
+              <span>Dec 2025 – Present</span>
+              <span>Noida, India</span>
+            </div>
+            <div class="experience-content">
+              <h3>Site Reliability Engineer</h3>
+              <p>
+                Working on production cloud platforms, Kubernetes and
+                OpenStack-based infrastructure, observability, cluster
+                lifecycle operations, incident troubleshooting and
+                reliability improvements.
+              </p>
+            </div>
+          </article>
+
+          <article class="experience">
+            <div class="experience-meta">
+              <strong>Webkul</strong>
+              <span>Jul 2024 – Sep 2025</span>
+              <span>Noida, India</span>
+            </div>
+            <div class="experience-content">
+              <h3>IT Cloud Engineer</h3>
+              <p>
+                Worked on Linux cloud infrastructure, application
+                environments, Bash automation, Odoo SaaS deployment
+                workflows and GitLab CI/CD.
+              </p>
+            </div>
+          </article>
+
+          <article class="experience">
+            <div class="experience-meta">
+              <strong>Tutorpoint</strong>
+              <span>Nov 2023 – Jun 2024</span>
+              <span>Remote · Project-based</span>
+            </div>
+            <div class="experience-content">
+              <h3>Subject Matter Expert</h3>
+              <p>
+                Worked on technical projects and learning tasks involving
+                AWS, Kubernetes, infrastructure as code, CI/CD and
+                application deployment environments.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="credentials">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Learning & development</p>
+            <h2>Credentials</h2>
+          </div>
+        </div>
 
         <div class="credentials-grid">
-
-            <div class="credential-card">
-                <h3>🎓 Education</h3>
-                <ul>
-                    <li>
-                        <strong>MCA – Cloud Computing & DevOps</strong><br>
-                        Chandigarh University · 2021–2023
-                    </li>
-                    <li>
-                        <strong>Bachelor of Computer Applications</strong><br>
-                        Kurukshetra University · 2018–2021
-                    </li>
-                </ul>
-            </div>
-
-            <div class="credential-card">
-                <h3>🏅 Certifications & Achievements</h3>
-                <ul>
-                    <li>Certified Kubernetes Administrator (CKA)</li>
-                    <li>Linux System Administrator v9</li>
-                    <li>AWS Compute Knowledge Badge</li>
-                    <li>Bash Shell Scripting Training</li>
-                    <li>National Talent Search Examination (NTSE) Qualified</li>
-                    <li>District Rank 1 – Secondary Board Examination</li>
-                </ul>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- Contact -->
-<section id="contact">
-    <div class="container">
-
-        <p class="section-label">06 / Get In Touch</p>
-        <h2 class="section-title">Let's Connect</h2>
-
-        <div class="contact-box">
-            <h3>Have an interesting infrastructure challenge?</h3>
-
-            <p>
-                I'm interested in cloud infrastructure, Site Reliability
-                Engineering, platform engineering, Kubernetes, OpenStack,
-                automation, and solving challenging production problems.
-                Feel free to reach out.
-            </p>
-
-            <a href="mailto:ritiknarwal588@gmail.com" class="btn btn-primary">
-                ✉ Contact Me
-            </a>
-
-            <p>
-                <a href="https://linkedin.com/in/narwal25" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                &nbsp; · &nbsp;
-                <a href="https://github.com/narwal25" target="_blank" rel="noopener noreferrer">GitHub</a>
-                &nbsp; · &nbsp;
-                <a href="https://www.hackerrank.com/profile/narwal25" target="_blank" rel="noopener noreferrer">HackerRank</a>
-            </p>
+          <div class="credential">
+            <strong>Certified Kubernetes Administrator (CKA)</strong>
+            <span>Kubernetes</span>
+          </div>
+          <div class="credential">
+            <strong>Linux System Administrator v9</strong>
+            <span>Linux administration</span>
+          </div>
+          <div class="credential">
+            <strong>AWS Compute Knowledge Badge</strong>
+            <span>Amazon Web Services</span>
+          </div>
+          <div class="credential">
+            <strong>Bash Shell Scripting Training</strong>
+            <span>Shell scripting and automation</span>
+          </div>
         </div>
 
+        <div class="education">
+          <h3>Education</h3>
+          <div class="education-item">
+            <strong>Master of Computer Applications — Cloud Computing & DevOps</strong>
+            <span>Chandigarh University · 2021–2023</span>
+          </div>
+          <div class="education-item">
+            <strong>Bachelor of Computer Applications</strong>
+            <span>Kurukshetra University · 2018–2021</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <p class="section-kicker">Get in touch</p>
+            <h2>Let's connect.</h2>
+            <p>
+              Interested in cloud infrastructure, platform engineering
+              and reliability? Feel free to connect or reach out
+              for professional discussions and opportunities.
+            </p>
+
+            <div class="contact-links">
+              <a href="mailto:ritiknarwal588@gmail.com">Email</a>
+              <a href="https://www.linkedin.com/in/narwal25/"
+                 target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a href="https://github.com/narwal25"
+                 target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="./resume.pdf"
+                 target="_blank" rel="noopener">Resume PDF ↗</a>
+            </div>
+          </div>
+
+          <a class="button" href="mailto:ritiknarwal588@gmail.com">
+            Contact me →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Pardeep Narwal</span>
+      <span>Cloud Infrastructure · Site Reliability Engineering</span>
     </div>
-</section>
+  </footer>
 
-<footer>
-    <div class="container">
-        © <span id="year"></span> Pardeep Narwal · Built with HTML & CSS · Hosted on GitHub Pages
-    </div>
-</footer>
-
-<script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-</script>
-
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
 </body>
 </html>
